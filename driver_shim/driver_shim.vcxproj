@@ -84,13 +84,13 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ExternalIncludePath>$(SolutionDir)\external\openvr\headers;$(SolutionDir)\external\openvr\samples\drivers\utils\driverlog;$(VC_IncludePath);$(WindowsSDK_IncludePath);</ExternalIncludePath>
-    <TargetName>driver_VrcOscEyeTracking</TargetName>
+    <TargetName>driver_BabbleDfr</TargetName>
     <OutDir>$(SolutionDir)\bin\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)\obj\$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ExternalIncludePath>$(SolutionDir)\external\openvr\headers;$(SolutionDir)\external\openvr\samples\drivers\utils\driverlog;$(VC_IncludePath);$(WindowsSDK_IncludePath);</ExternalIncludePath>
-    <TargetName>driver_VrcOscEyeTracking</TargetName>
+    <TargetName>driver_BabbleDfr</TargetName>
     <OutDir>$(SolutionDir)\bin\$(Platform)\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)\obj\$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
   </PropertyGroup>
@@ -283,6 +283,7 @@ copy $(SolutionDir)\tracing\Capture-ETL.bat $(SolutionDir)\bin\distribution\trac
   <ItemGroup>
     <ClInclude Include="DetourUtils.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="shared_memory.hpp" />
     <ClInclude Include="ShimDriverManager.h" />
     <ClInclude Include="Tracing.h" />
   </ItemGroup>
@@ -302,6 +303,8 @@ copy $(SolutionDir)\tracing\Capture-ETL.bat $(SolutionDir)\bin\distribution\trac
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="SharedMemoryShimDriver.cpp" />
+    <ClCompile Include="shared_memory.cpp" />
     <ClCompile Include="ShimDriverManager.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

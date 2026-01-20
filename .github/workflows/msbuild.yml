@@ -5,12 +5,14 @@ on:
     branches:
     - main
     - release/*
+    - babble
     tags:
     - '[0-9]+.[0-9]+.[0-9]+'
   pull_request:
     branches:
     - main
     - release/*
+    - babble
   workflow_dispatch:
 
 env:
@@ -44,7 +46,7 @@ jobs:
     - name: Publish
       uses: actions/upload-artifact@v4
       with:
-        name: VrcOscEyeTracking-SteamVR-Driver
+        name: BabbleDFR-SteamVR-Driver
         path: |
           bin/distribution/
 
@@ -53,4 +55,4 @@ jobs:
       with:
         name: Symbols
         path: |
-          bin/x64/Release/driver_VrcOscEyeTracking.pdb
+          bin/x64/Release/driver_BabbleDFR.pdb

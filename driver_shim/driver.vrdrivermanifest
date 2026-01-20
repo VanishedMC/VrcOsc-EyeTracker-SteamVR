@@ -1,6 +1,6 @@
 {
 	"alwaysActivate": true,
-	"name" : "VrcOscEyeTracking",
+	"name" : "BabbleDFR",
 	"redirectsDisplay": true,
 
 	"hmd_presence" :

@@ -1,5 +1,5 @@
 {
-  "driver_VrcOscEyeTracking": {
+  "driver_BabbleDFR": {
     "loadPriority": 1000
   }
 }

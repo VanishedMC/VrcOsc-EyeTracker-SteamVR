@@ -32,5 +32,6 @@ namespace driver_shim {
     bool IsTargetDriver(void* returnAddress);
 
     vr::ITrackedDeviceServerDriver* CreateHmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDriver);
+    vr::ITrackedDeviceServerDriver* CreateSharedMemoryShim(vr::ITrackedDeviceServerDriver* shimmedDriver);
 
 } // namespace driver_shim

@@ -45,19 +45,19 @@ namespace {
         HmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDevice)
             : m_shimmedDevice(shimmedDevice), m_socket(IpEndpointName(IpEndpointName::ANY_ADDRESS, 9020), this) {
             TraceLocalActivity(local);
-            TraceLoggingWriteStart(local, "HmdShimDriver_Ctor");
+            TraceLoggingWriteStart(local, "OscHmdShimDriver_Ctor");
 
             // TODO: Add any early initialization here if needed.
 
             // TODO: Add capabilities detection (if not already done in Driver::Init() earlier) and throw
             // EyeTrackerNotSupportedException to skip shimming when capabilities are not available.
 
-            TraceLoggingWriteStop(local, "HmdShimDriver_Ctor");
+            TraceLoggingWriteStop(local, "OscHmdShimDriver_Ctor");
         }
 
         vr::EVRInitError Activate(uint32_t unObjectId) override {
             TraceLocalActivity(local);
-            TraceLoggingWriteStart(local, "HmdShimDriver_Activate", TLArg(unObjectId, "ObjectId"));
+            TraceLoggingWriteStart(local, "OscHmdShimDriver_Activate", TLArg(unObjectId, "ObjectId"));
 
             // Activate the real device driver.
             m_shimmedDevice->Activate(unObjectId);
@@ -73,21 +73,21 @@ namespace {
             // Create the input component for the eye gaze. It must have the path /eyetracking and nothing else!
             vr::VRDriverInput()->CreateEyeTrackingComponent(container, "/eyetracking", &m_eyeTrackingComponent);
             TraceLoggingWriteTagged(
-                local, "HmdShimDriver_Activate", TLArg(m_eyeTrackingComponent, "EyeTrackingComponent"));
-            DriverLog("Eye Gaze Component: %lld", m_eyeTrackingComponent);
+                local, "OscHmdShimDriver_Activate", TLArg(m_eyeTrackingComponent, "EyeTrackingComponent"));
+            DriverLog("OSC Eye Gaze Component: %lld", m_eyeTrackingComponent);
 
             // Schedule updates in a background thread.
             m_active = true;
             m_listeningThread = std::thread([&]() { m_socket.Run(); });
 
-            TraceLoggingWriteStop(local, "HmdShimDriver_Activate");
+            TraceLoggingWriteStop(local, "OscHmdShimDriver_Activate");
 
             return vr::VRInitError_None;
         }
 
         void Deactivate() override {
             TraceLocalActivity(local);
-            TraceLoggingWriteStart(local, "HmdShimDriver_Deactivate", TLArg(m_deviceIndex, "ObjectId"));
+            TraceLoggingWriteStart(local, "OscHmdShimDriver_Deactivate", TLArg(m_deviceIndex, "ObjectId"));
 
             if (m_active.exchange(false)) {
                 m_socket.AsynchronousBreak();
@@ -98,9 +98,9 @@ namespace {
 
             m_shimmedDevice->Deactivate();
 
-            DriverLog("Deactivated device shimmed with HmdShimDriver");
+            DriverLog("Deactivated device shimmed with OscHmdShimDriver");
 
-            TraceLoggingWriteStop(local, "HmdShimDriver_Deactivate");
+            TraceLoggingWriteStop(local, "OscHmdShimDriver_Deactivate");
         }
 
         void EnterStandby() override {
@@ -121,7 +121,7 @@ namespace {
 
         void ProcessMessage(const osc::ReceivedMessage& m, const IpEndpointName& remoteEndpoint) override {
             TraceLocalActivity(local);
-            TraceLoggingWriteStart(local, "HmdShimDriver_OscMessage");
+            TraceLoggingWriteStart(local, "OscHmdShimDriver_OscMessage");
             vr::VREyeTrackingData_t data{};
 
             try {
@@ -168,7 +168,7 @@ namespace {
                 data.bValid = data.bTracked = data.bActive = false;
             }
             vr::VRDriverInput()->UpdateEyeTrackingComponent(m_eyeTrackingComponent, &data, 0.f);
-            TraceLoggingWriteStop(local, "HmdShimDriver_OscMessage");
+            TraceLoggingWriteStop(local, "OscHmdShimDriver_OscMessage");
         }
 
         vr::ITrackedDeviceServerDriver* const m_shimmedDevice;

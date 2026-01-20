@@ -48,7 +48,8 @@ namespace {
             TraceLoggingWriteTagged(local, "IVRServerDriverHost_TrackedDeviceAdded", TLArg(true, "IsTargetDriver"));
             if (eDeviceClass == vr::TrackedDeviceClass_HMD) {
                 DriverLog("Shimming new TrackedDeviceClass_HMD with HmdShimDriver");
-                shimmedDriver = CreateHmdShimDriver(pDriver);
+                shimmedDriver = CreateSharedMemoryShim(pDriver);
+                //shimmedDriver = CreateHmdShimDriver(pDriver);
             }
         }
 
