@@ -43,7 +43,7 @@ namespace {
     // properties and behaviors.
     struct HmdShimDriver : public vr::ITrackedDeviceServerDriver, osc::OscPacketListener {
         HmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDevice)
-            : m_shimmedDevice(shimmedDevice), m_socket(IpEndpointName(IpEndpointName::ANY_ADDRESS, 9020), this) {
+            : m_shimmedDevice(shimmedDevice), m_socket(IpEndpointName(IpEndpointName::ANY_ADDRESS, 9000), this) {
             TraceLocalActivity(local);
             TraceLoggingWriteStart(local, "HmdShimDriver_Ctor");
 
